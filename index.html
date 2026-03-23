@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio 5G</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0a0f2c, #050816);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BINTANG */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: -2;
+}
+
+.stars span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+/* NEON GLOW */
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,200,255,0.4), transparent);
+    filter: blur(80px);
+    animation: moveGlow 10s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes moveGlow {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(200px, 200px); }
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: #00d9ff;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* SECTION */
+.section {
+    padding: 30px 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+}
+
+/* CARD 3D + NEON */
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0,200,255,0.3);
+    transition: transform 0.2s ease;
+    opacity: 0;
+    transform: translateY(30px) perspective(1000px);
+    cursor: pointer;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    box-shadow: 0 0 30px rgba(0,200,255,0.8);
+}
+
+.card:active {
+    transform: scale(0.95);
+}
+
+/* AVATAR */
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #00d9ff;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin: auto;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* PROJECT */
+.project {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px #00d9ff;
+}
+
+.close {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background: #00d9ff;
+    color: black;
+    border-radius: 10px;
+}
+
+/* WAVE */
+.wave {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: rgba(0,200,255,0.2);
+    border-radius: 1000px 1000px 0 0;
+    animation: wave 6s infinite;
+    z-index: -1;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(-30px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BINTANG -->
+<div class="stars">
+    <span style="top:10%; left:20%"></span>
+    <span style="top:30%; left:50%"></span>
+    <span style="top:70%; left:80%"></span>
+    <span style="top:50%; left:10%"></span>
+    <span style="top:80%; left:40%"></span>
+</div>
+
+<!-- GLOW -->
+<div class="glow"></div>
+
+<!-- WAVE -->
+<div class="wave"></div>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#anggota">Anggota</a>
+    <a href="#project">Project</a>
+</nav>
+
+<header>
+    <h1>5G</h1>
+    <p>Anti gedor</p>
+</header>
+
+<div class="section" id="anggota">
+    <h2>Anggota Tim</h2>
+    <div class="grid">
+
+        <div class="card" onclick="openPopup('Akbar(Abay)','instagram : akbardinata.2910')">
+            <div class="avatar">A</div>
+            <h3>Akbar dinata</h3>
+            <p>∆</p>
+        </div>
+
+        <div class="card" onclick="openPopup('Hadyan azka','Instagram : H4dyann')">
+            <div class="avatar">H</div>
+            <h3>Hadyan</h3>
+            <p>∆</p>
+        </div>
+
+        <div class="card" onclick="openPopup('clearesta bintang','instagram : bintaangst')">
+            <div class="avatar">C</div>
+            <h3>Clearesta</h3>
+            <p>∆</p>
+        </div>
+
+        <div class="card" onclick="openPopup('Arsyad mumtaz','instagram : scn.osas_team')">
+            <div class="avatar">A</div>
+            <h3>Arsyad</h3>
+            <p>∆</p>
+        </div>
+
+        <div class="card" onclick="openPopup('Shafi damarendra','instagram : damarendra.n')">
+            <div class="avatar">D</div>
+            <h3>Damar</h3>
+            <p>∆</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="project">
+    <h2>contact</h2>
+
+    <div class="project">
+        <h3>Email✉️</h3>
+        <p>hrzysmf@gmail.com</p>
+    </div>
+
+    <div class="project">
+        <h3>No telp untuk di hubungi</h3>
+        <p>+62-851-3742-1826</p>
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3 id="popupNama"></h3>
+        <p id="popupDesc"></p>
+        <button class="close" onclick="closePopup()">Tutup</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 5G Anti gedor</p>
+</footer>
+
+<script>
+// scroll animasi
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+        if(card.getBoundingClientRect().top < window.innerHeight - 50){
+            card.classList.add('show');
+        }
+    });
+});
+
+// popup
+function openPopup(nama, desc){
+    popup.style.display = 'flex';
+    popupNama.innerText = nama;
+    popupDesc.innerText = desc;
+}
+function closePopup(){
+    popup.style.display = 'none';
+}
+</script>
+
+</body>
+</html>
